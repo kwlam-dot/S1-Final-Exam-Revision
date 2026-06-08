@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vocab Quest">
+<meta name="theme-color" content="#667eea">
+<title>🎮 S1 Vocab Quest - Final Exam Revision</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#6C5CE7;--primary-light:#A29BFE;--secondary:#00CEC9;--accent:#FD79A8;--warning:#FDCB6E;--success:#00B894;--danger:#E17055;--bg-gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);--card-bg:rgba(255,255,255,0.97);--text-dark:#2D3436;--text-light:#636E72;--shadow:0 10px 30px rgba(0,0,0,0.15);--shadow-sm:0 4px 15px rgba(0,0,0,0.1)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes confettiDrop{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes slideIn{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slideInLeft{from{transform:translateX(-50px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes bounceIn{0%{transform:scale(0.3);opacity:0}50%{transform:scale(1.08)}70%{transform:scale(0.92)}100%{transform:scale(1);opacity:1}}
+@keyframes scaleUp{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes timerPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,112,85,0.5)}50%{box-shadow:0 0 0 12px rgba(225,112,85,0)}}
+@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(0,184,148,0.6)}50%{box-shadow:0 0 20px 5px rgba(0,184,148,0.3)}100%{box-shadow:0 0 0 0 rgba(0,184,148,0)}}
+@keyframes incorrectShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-1deg)}40%{transform:translateX(10px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes rainbow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body{font-family:'Segoe UI',-apple-system,sans-serif;min-height:100vh;background:var(--bg-gradient);overflow-x:hidden}
+.particles{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:0}
+.particle{position:absolute;border-radius:50%;opacity:0.15;animation:float 6s ease-in-out infinite}
+.particle:nth-child(1){width:300px;height:300px;background:#FD79A8;top:-80px;left:-80px;animation-duration:7s}
+.particle:nth-child(2){width:200px;height:200px;background:#00CEC9;top:40%;right:-60px;animation-duration:9s;animation-delay:1s}
+.particle:nth-child(3){width:150px;height:150px;background:#FDCB6E;bottom:-40px;left:25%;animation-duration:8s;animation-delay:2s}
+.particle:nth-child(4){width:100px;height:100px;background:#6C5CE7;top:20%;left:60%;animation-duration:10s;animation-delay:3s}
+.particle:nth-child(5){width:180px;height:180px;background:#00B894;bottom:20%;right:20%;animation-duration:11s;animation-delay:.5s}
+.container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
+.game-header{text-align:center;padding:25px 20px;color:white;margin-bottom:15px}
+.game-header h1{font-size:2.4em;text-shadow:3px 3px 6px rgba(0,0,0,0.3);margin-bottom:8px;animation:float 3s ease-in-out infinite}
+.game-header .subtitle{font-size:1em;opacity:0.9}
+.card{background:var(--card-bg);border-radius:20px;padding:30px;box-shadow:var(--shadow);margin-bottom:20px;animation:slideIn 0.5s ease-out;backdrop-filter:blur(10px)}
+#start-screen .welcome-emoji{font-size:4em;text-align:center;margin-bottom:12px;animation:float 2.5s ease-in-out infinite}
+.player-input{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap;justify-content:center}
+.player-input input{padding:14px 20px;border:3px solid var(--primary-light);border-radius:50px;font-size:1em;width:240px;outline:none;transition:all 0.3s}
+.player-input input:focus{border-color:var(--primary);box-shadow:0 0 20px rgba(108,92,231,0.25);transform:scale(1.02)}
+.btn{padding:13px 28px;border:none;border-radius:50px;font-size:0.95em;font-weight:bold;cursor:pointer;transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:0.5px;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(-1px) scale(0.98)}
+.btn-primary{background:var(--primary);color:white}
+.btn-secondary{background:var(--secondary);color:white}
+.btn-accent{background:var(--accent);color:white}
+.btn-success{background:var(--success);color:white}
+.btn-warning{background:var(--warning);color:var(--text-dark)}
+.btn-small{padding:10px 18px;font-size:0.82em}
+.game-hud{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(255,255,255,0.97);border-radius:16px;margin-bottom:15px;box-shadow:var(--shadow-sm);flex-wrap:wrap;gap:8px}
+.hud-item{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--text-dark);font-size:0.92em}
+.hud-item .score{color:var(--primary);font-size:1.2em}
+.hud-item .timer{color:var(--danger);font-size:1.2em}
+.timer-warning{animation:timerPulse 0.8s infinite;border-radius:10px;padding:4px 10px}
+.progress-bar-container{width:100%;height:8px;background:rgba(255,255,255,0.4);border-radius:10px;overflow:hidden;margin-bottom:15px}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--secondary),var(--primary),var(--accent));background-size:200% 100%;border-radius:10px;transition:width 0.5s ease;animation:rainbow 3s ease infinite}
+.question-card{background:var(--card-bg);border-radius:20px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:all 0.3s}
+.question-card.correct-flash{animation:correctGlow 0.8s ease-out}
+.question-card.incorrect-flash{animation:incorrectShake 0.5s ease-out}
+.question-type-badge{display:inline-block;padding:5px 14px;border-radius:20px;font-size:0.75em;font-weight:bold;color:white;margin-bottom:12px;animation:slideInLeft 0.4s ease-out}
+.badge-mcq{background:var(--primary)}.badge-fill{background:var(--secondary)}.badge-gap{background:var(--accent)}.badge-match{background:var(--warning);color:var(--text-dark)}.badge-grammar{background:#E17055}
+.question-number{position:absolute;top:15px;right:20px;font-size:0.8em;color:var(--text-light);font-weight:600}
+.question-text{font-size:1.3em;color:var(--text-dark);margin-bottom:20px;line-height:1.6;animation:slideIn 0.4s ease-out}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option-btn{padding:15px 16px;border:3px solid #E8E8E8;border-radius:14px;background:white;cursor:pointer;transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);font-size:0.95em;text-align:left;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden}
+.option-btn:hover{border-color:var(--primary-light);background:#F8F7FF;transform:translateX(5px) scale(1.02);box-shadow:0 4px 12px rgba(108,92,231,0.15)}
+.option-btn.correct{border-color:var(--success);background:linear-gradient(135deg,#D4EDDA,#C3E6CB);transform:scale(1.03);animation:pulse 0.5s}
+.option-btn.correct::before{content:'✓';position:absolute;right:15px;font-size:1.5em;color:var(--success);animation:bounceIn 0.4s}
+.option-btn.incorrect{border-color:var(--danger);background:linear-gradient(135deg,#F8D7DA,#F5C6CB);animation:shake 0.5s}
+.option-btn.incorrect::before{content:'✗';position:absolute;right:15px;font-size:1.5em;color:var(--danger)}
+.option-btn.disabled{pointer-events:none;opacity:0.7}
+.option-btn .option-letter{width:30px;height:30px;border-radius:50%;background:var(--primary-light);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:0.85em}
+.fill-input-container{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fill-input{padding:14px 20px;border:3px solid #E8E8E8;border-radius:50px;font-size:1.1em;flex:1;min-width:200px;outline:none;transition:all 0.3s}
+.fill-input:focus{border-color:var(--primary);box-shadow:0 0 15px rgba(108,92,231,0.2)}
+.fill-input.correct{border-color:var(--success);background:#D4EDDA}
+.fill-input.incorrect{border-color:var(--danger);background:#F8D7DA}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;padding:18px;background:linear-gradient(135deg,#F8F9FA,#EDF2F7);border-radius:15px;margin-top:15px}
+.word-bank-title{width:100%;font-weight:bold;color:var(--text-light);margin-bottom:5px;font-size:0.82em}
+.word-chip{padding:10px 16px;background:white;border:2px solid var(--primary-light);border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.9em;font-weight:500}
+.word-chip:hover{background:var(--primary);color:white;transform:scale(1.08)}
+.word-chip.used{opacity:0.35;pointer-events:none;text-decoration:line-through;transform:scale(0.9)}
+.feedback{margin-top:18px;padding:15px 20px;border-radius:14px;font-weight:600;font-size:0.95em;display:none;animation:bounceIn 0.4s}
+.feedback.show{display:block}
+.feedback.correct{background:linear-gradient(135deg,#D4EDDA,#C3E6CB);color:#155724;border-left:5px solid var(--success)}
+.feedback.incorrect{background:linear-gradient(135deg,#F8D7DA,#F5C6CB);color:#721C24;border-left:5px solid var(--danger)}
+.feedback .correct-answer{display:block;margin-top:8px;font-weight:400;font-size:0.88em;opacity:0.9}
+.streak-indicator{position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#FDCB6E,#E17055);color:white;padding:10px 20px;border-radius:50px;font-weight:bold;box-shadow:var(--shadow);display:none;animation:bounceIn 0.5s;z-index:100;font-size:0.9em}
+.streak-indicator.show{display:flex;align-items:center;gap:8px}
+.results-header{text-align:center;padding:20px 0}
+.results-trophy{font-size:5em;animation:bounceIn 0.8s;display:inline-block}
+.results-title{font-size:1.7em;color:var(--primary);margin:10px 0;font-weight:800}
+.results-score-display{font-size:3.2em;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:10px 0;animation:scaleUp 0.6s ease-out 0.3s both}
+.results-message{font-size:1.05em;color:var(--text-light);margin-bottom:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat-card{padding:16px 10px;border-radius:16px;text-align:center;animation:slideIn 0.5s ease-out both}
+.stat-card:nth-child(1){animation-delay:0.1s;background:linear-gradient(135deg,#D4EDDA,#C3E6CB)}
+.stat-card:nth-child(2){animation-delay:0.2s;background:linear-gradient(135deg,#F8D7DA,#F5C6CB)}
+.stat-card:nth-child(3){animation-delay:0.3s;background:linear-gradient(135deg,#CCE5FF,#B8DAFF)}
+.stat-card:nth-child(4){animation-delay:0.4s;background:linear-gradient(135deg,#FFF3CD,#FFEEBA)}
+.stat-card .stat-icon{font-size:1.4em;margin-bottom:4px}
+.stat-card .stat-value{font-size:1.7em;font-weight:800;color:var(--text-dark)}
+.stat-card .stat-label{font-size:0.75em;color:var(--text-light);margin-top:3px;font-weight:600}
+.xp-section{margin:20px 0;padding:15px 20px;background:linear-gradient(135deg,#F8F9FA,#EDF2F7);border-radius:15px;animation:slideIn 0.5s ease-out 0.5s both}
+.xp-label{display:flex;justify-content:space-between;font-size:0.82em;color:var(--text-light);margin-bottom:8px;font-weight:600}
+.xp-bar{height:12px;background:#E0E0E0;border-radius:10px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:10px;transition:width 1.5s cubic-bezier(0.4,0,0.2,1);width:0}
+.review-section{margin-top:20px;text-align:left;animation:slideIn 0.5s ease-out 0.6s both}
+.review-title{font-size:1.05em;font-weight:700;color:var(--text-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.review-item{padding:12px 16px;border-radius:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px;font-size:0.88em;transition:all 0.3s}
+.review-item:hover{transform:translateX(5px)}
+.review-item.review-correct{background:#D4EDDA;border-left:4px solid var(--success)}
+.review-item.review-incorrect{background:#F8D7DA;border-left:4px solid var(--danger)}
+.review-item .review-icon{font-size:1.2em;flex-shrink:0}
+.review-item .review-answer{font-weight:600;color:var(--success);font-size:0.82em;margin-top:3px}
+.category-filters{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0;justify-content:center}
+.cat-filter{padding:7px 14px;border:2px solid #E0E0E0;border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.82em;background:white}
+.cat-filter:hover,.cat-filter.active{border-color:var(--primary);background:var(--primary);color:white;transform:scale(1.05)}
+.leaderboard-table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.leaderboard-table th{padding:10px 12px;color:var(--text-light);font-size:0.75em;text-transform:uppercase;letter-spacing:1px;text-align:left}
+.leaderboard-table td{padding:12px;background:#F8F9FA;font-weight:500;font-size:0.88em}
+.leaderboard-table tr td:first-child{border-radius:10px 0 0 10px}
+.leaderboard-table tr td:last-child{border-radius:0 10px 10px 0}
+.leaderboard-table .rank-1 td{background:linear-gradient(135deg,#FFF3CD,#FFEEBA)}
+.leaderboard-table .rank-2 td{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+.leaderboard-table .rank-3 td{background:linear-gradient(135deg,#FCE4EC,#F8BBD0)}
+.analytics-header{text-align:center;margin-bottom:20px}
+.analytics-header h2{color:var(--primary);font-size:1.4em}
+.analytics-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.analytics-card{padding:18px;border-radius:16px;text-align:center;background:white;box-shadow:var(--shadow-sm)}
+.analytics-card .a-value{font-size:1.8em;font-weight:800}
+.analytics-card .a-label{font-size:0.78em;color:var(--text-light);margin-top:5px}
+.weak-words-section{margin-top:20px;padding:20px;background:linear-gradient(135deg,#FFF3CD,#FFEEBA);border-radius:16px}
+.weak-words-section h3{color:var(--text-dark);margin-bottom:12px;font-size:0.95em}
+.weak-word-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:white;border-radius:10px;margin-bottom:8px;font-size:0.88em}
+.mastery-section{margin-top:20px}
+.mastery-section h3{margin-bottom:12px;font-size:0.95em;color:var(--text-dark)}
+.mastery-bar-item{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mastery-bar-item .cat-name{width:100px;font-size:0.78em;font-weight:600}
+.mastery-bar-item .bar-track{flex:1;height:10px;background:#E8E8E8;border-radius:10px;overflow:hidden}
+.mastery-bar-item .bar-fill{height:100%;border-radius:10px;transition:width 1s ease}
+.mastery-bar-item .bar-pct{font-size:0.78em;font-weight:700;width:40px;text-align:right}
+.hint-container{margin-top:12px;text-align:center}
+.hint-text{padding:10px 18px;background:#FFF3CD;border-radius:10px;color:#856404;font-style:italic;display:none;animation:slideIn 0.3s;font-size:0.88em}
+.screen{display:none}.screen.active{display:block;animation:slideIn 0.4s ease-out}
+.nav-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.confetti-container{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1000;overflow:hidden}
+.confetti-piece{position:absolute;top:-20px;width:12px;height:12px;animation:confettiDrop 3s ease-in-out forwards}
+.next-btn-container{text-align:center;margin-top:15px;animation:slideIn 0.3s;display:none}
+.next-btn-container.show{display:block}
+/* Teacher view */
+.teacher-section{margin-top:15px;padding:20px;background:#F0F4FF;border-radius:16px;border:2px solid var(--primary-light)}
+.teacher-section h3{color:var(--primary);margin-bottom:12px}
+.teacher-table{width:100%;border-collapse:collapse;font-size:0.82em}
+.teacher-table th{background:var(--primary);color:white;padding:10px;text-align:left;font-size:0.78em;text-transform:uppercase}
+.teacher-table td{padding:9px 10px;border-bottom:1px solid #E8E8E8}
+.teacher-table tr:nth-child(even) td{background:#F8F9FA}
+.teacher-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.teacher-stat{background:white;padding:15px;border-radius:12px;text-align:center;box-shadow:var(--shadow-sm)}
+.teacher-stat .ts-value{font-size:1.5em;font-weight:800;color:var(--primary)}
+.teacher-stat .ts-label{font-size:0.72em;color:var(--text-light);margin-top:4px}
+.password-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:2000;display:none}
+.password-overlay.show{display:flex}
+.password-box{background:white;padding:35px;border-radius:20px;text-align:center;box-shadow:var(--shadow);max-width:400px;width:90%}
+.password-box input{width:100%;padding:14px 20px;border:3px solid #E8E8E8;border-radius:50px;font-size:1em;margin:15px 0;outline:none}
+.password-box input:focus{border-color:var(--primary)}
+.shared-badge{display:inline-block;padding:3px 10px;background:var(--success);color:white;border-radius:20px;font-size:0.7em;font-weight:bold;vertical-align:middle;margin-left:8px}
+@media(max-width:600px){.game-header h1{font-size:1.8em}.question-text{font-size:1.1em}.container{padding:12px}.card{padding:20px}.stats-grid,.teacher-stats-grid{grid-template-columns:repeat(2,1fr)}.options-grid{grid-template-columns:1fr}.analytics-overview{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="particles"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+<div class="confetti-container" id="confetti-container"></div>
+<div class="streak-indicator" id="streak-indicator"><i class="fas fa-fire"></i> <span id="streak-count">0</span> Streak! 🔥</div>
+
+<!-- Password Overlay for Teacher View -->
+<div class="password-overlay" id="password-overlay">
+  <div class="password-box">
+    <h2 style="color:var(--primary)"><i class="fas fa-lock"></i> Teacher Access</h2>
+    <p style="color:var(--text-light);font-size:0.9em;margin-top:8px">Enter the teacher password to view student analytics</p>
+    <input type="password" id="teacher-password" placeholder="Enter password..." autocomplete="off">
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-primary" onclick="checkTeacherPassword()"><i class="fas fa-unlock"></i> Enter</button>
+      <button class="btn btn-small" style="background:#ccc;color:#333" onclick="closePasswordOverlay()">Cancel</button>
+    </div>
+    <p id="password-error" style="color:var(--danger);font-size:0.82em;margin-top:10px;display:none">❌ Incorrect password</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="game-header">
+    <h1>🎮 Vocab Quest</h1>
+    <p class="subtitle">S1 Final Exam Revision · All Units</p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="start-screen">
+    <div class="card">
+      <div class="welcome-emoji">📚</div>
+      <h2 style="text-align:center;color:var(--primary);margin-bottom:10px">Welcome, Explorer!</h2>
+      <p style="text-align:center;color:var(--text-light);margin-bottom:18px;font-size:0.92em">Challenge yourself with 12 random questions covering vocabulary, grammar & more! Unlimited trials. Climb the shared leaderboard!</p>
+      <div class="player-input">
+        <input type="text" id="player-name" placeholder="✏️ Your name & class (e.g. Tom 1A)" maxlength="25" autocomplete="off">
+        <button class="btn btn-primary" onclick="startGame()"><i class="fas fa-play"></i> Play</button>
+      </div>
+      <div class="category-filters">
+        <span style="width:100%;text-align:center;font-weight:600;color:var(--text-light);font-size:0.78em">Filter Topics:</span>
+        <div class="cat-filter active" data-cat="all" onclick="toggleCategory(this)">All</div>
+        <div class="cat-filter" data-cat="festivals" onclick="toggleCategory(this)">🎉 Festivals</div>
+        <div class="cat-filter" data-cat="food" onclick="toggleCategory(this)">🍜 Food</div>
+        <div class="cat-filter" data-cat="places" onclick="toggleCategory(this)">🏙️ Places</div>
+        <div class="cat-filter" data-cat="attractions" onclick="toggleCategory(this)">🎢 Attractions</div>
+        <div class="cat-filter" data-cat="transport" onclick="toggleCategory(this)">🚌 Transport</div>
+        <div class="cat-filter" data-cat="activities" onclick="toggleCategory(this)">📸 Activities</div>
+        <div class="cat-filter" data-cat="grammar" onclick="toggleCategory(this)">📝 Grammar</div>
+        <div class="cat-filter" data-cat="appearance" onclick="toggleCategory(this)">👤 Appearance</div>
+        <div class="cat-filter" data-cat="adjectives" onclick="toggleCategory(this)">✨ Adjectives</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary btn-small" onclick="showScreen('leaderboard-screen')"><i class="fas fa-trophy"></i> Leaderboard <span class="shared-badge">SHARED</span></button>
+        <button class="btn btn-accent btn-small" onclick="showScreen('analytics-screen')"><i class="fas fa-chart-line"></i> My Progress</button>
+        <button class="btn btn-small" style="background:#34495e;color:white" onclick="openTeacherLogin()"><i class="fas fa-chalkboard-teacher"></i> Teacher</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="screen" id="game-screen">
+    <div class="game-hud">
+      <div class="hud-item"><i class="fas fa-user" style="color:var(--primary)"></i> <span id="hud-name">Player</span></div>
+      <div class="hud-item"><i class="fas fa-star" style="color:var(--warning)"></i> <span class="score" id="hud-score">0</span></div>
+      <div class="hud-item" id="hud-timer-container"><i class="fas fa-clock" style="color:var(--danger)"></i> <span class="timer" id="hud-timer">0:30</span></div>
+      <div class="hud-item"><i class="fas fa-list" style="color:var(--secondary)"></i> <span id="hud-progress">1/12</span></div>
+    </div>
+    <div class="progress-bar-container"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+    <div class="question-card" id="question-card"></div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen" id="results-screen">
+    <div class="card">
+      <div class="results-header">
+        <div class="results-trophy" id="results-trophy">🏆</div>
+        <div class="results-title" id="results-title">Trial Complete!</div>
+        <div class="results-score-display" id="results-score">0 pts</div>
+        <div class="results-message" id="results-message">Great effort!</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="stat-correct">0</div><div class="stat-label">Correct</div></div>
+        <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-value" id="stat-incorrect">0</div><div class="stat-label">Incorrect</div></div>
+        <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-value" id="stat-time">0s</div><div class="stat-label">Time</div></div>
+        <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value" id="stat-streak">0</div><div class="stat-label">Best Streak</div></div>
+      </div>
+      <div class="xp-section"><div class="xp-label"><span>Accuracy</span><span id="xp-pct">0%</span></div><div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div></div>
+      <div class="review-section"><div class="review-title"><i class="fas fa-clipboard-list"></i> Question Review</div><div id="review-list"></div></div>
+      <div class="nav-buttons">
+        <button class="btn btn-primary" onclick="startGame()"><i class="fas fa-redo"></i> Play Again</button>
+        <button class="btn btn-secondary" onclick="showScreen('leaderboard-screen')"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button class="btn btn-accent" onclick="showScreen('analytics-screen')"><i class="fas fa-chart-line"></i> Progress</button>
+        <button class="btn btn-warning btn-small" onclick="showScreen('start-screen')"><i class="fas fa-home"></i> Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD SCREEN -->
+  <div class="screen" id="leaderboard-screen">
+    <div class="card">
+      <h2 style="text-align:center;color:var(--primary);margin-bottom:5px"><i class="fas fa-trophy" style="color:var(--warning)"></i> Leaderboard <span class="shared-badge">SHARED</span></h2>
+      <p style="text-align:center;color:var(--text-light);font-size:0.8em;margin-bottom:15px">All players with this link can see these scores!</p>
+      <div id="leaderboard-content"><p style="text-align:center;color:var(--text-light)">Loading scores...</p></div>
+      <div class="nav-buttons">
+        <button class="btn btn-primary btn-small" onclick="showScreen('start-screen')"><i class="fas fa-home"></i> Home</button>
+        <button class="btn btn-secondary btn-small" onclick="loadSharedLeaderboard()"><i class="fas fa-sync"></i> Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS SCREEN -->
+  <div class="screen" id="analytics-screen">
+    <div class="card">
+      <div class="analytics-header"><h2><i class="fas fa-chart-line"></i> My Progress</h2><p style="color:var(--text-light);font-size:0.85em;margin-top:5px">Your personal study analytics</p></div>
+      <div class="analytics-overview">
+        <div class="analytics-card"><div class="a-value" id="a-total-games" style="color:var(--primary)">0</div><div class="a-label">Games Played</div></div>
+        <div class="analytics-card"><div class="a-value" id="a-avg-accuracy" style="color:var(--success)">0%</div><div class="a-label">Avg Accuracy</div></div>
+        <div class="analytics-card"><div class="a-value" id="a-best-streak" style="color:var(--warning)">0</div><div class="a-label">Best Streak</div></div>
+      </div>
+      <div class="mastery-section"><h3><i class="fas fa-star"></i> Category Mastery</h3><div id="mastery-bars"></div></div>
+      <div class="weak-words-section"><h3>⚠️ Words to Practice</h3><div id="weak-words-list"><p style="color:var(--text-light);font-size:0.88em">Play more to track weak areas!</p></div></div>
+      <div class="nav-buttons"><button class="btn btn-primary btn-small" onclick="showScreen('start-screen')"><i class="fas fa-home"></i> Home</button><button class="btn btn-small" style="background:var(--danger);color:white" onclick="clearAnalytics()"><i class="fas fa-trash"></i> Reset</button></div>
+    </div>
+  </div>
+
+  <!-- TEACHER VIEW -->
+  <div class="screen" id="teacher-screen">
+    <div class="card">
+      <div class="analytics-header"><h2><i class="fas fa-chalkboard-teacher"></i> Teacher Dashboard</h2><p style="color:var(--text-light);font-size:0.85em;margin-top:5px">Overview of all student activity</p></div>
+      <div class="teacher-stats-grid" id="teacher-stats-grid">
+        <div class="teacher-stat"><div class="ts-value" id="ts-total-students">0</div><div class="ts-label">Students</div></div>
+        <div class="teacher-stat"><div class="ts-value" id="ts-total-games">0</div><div class="ts-label">Total Games</div></div>
+        <div class="teacher-stat"><div class="ts-value" id="ts-avg-score">0</div><div class="ts-label">Avg Score</div></div>
+        <div class="teacher-stat"><div class="ts-value" id="ts-avg-accuracy">0%</div><div class="ts-label">Avg Accuracy</div></div>
+      </div>
+      <div class="teacher-section">
+        <h3><i class="fas fa-users"></i> Student Records</h3>
+        <div id="teacher-records" style="overflow-x:auto"></div>
+      </div>
+      <div class="teacher-section" style="margin-top:15px">
+        <h3><i class="fas fa-exclamation-triangle"></i> Commonly Missed Words</h3>
+        <div id="teacher-missed-words"></div>
+      </div>
+      <div class="nav-buttons"><button class="btn btn-primary btn-small" onclick="showScreen('start-screen')"><i class="fas fa-home"></i> Home</button><button class="btn btn-secondary btn-small" onclick="loadTeacherData()"><i class="fas fa-sync"></i> Refresh</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// SAFE STORAGE (handles iframe sandbox)
+// ============================================
+const safeStorage={getItem(k){try{return localStorage.getItem(k)}catch(e){return null}},setItem(k,v){try{localStorage.setItem(k,v)}catch(e){}},removeItem(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+// ============================================
+// SHARED LEADERBOARD (JSONBin.io Cloud Storage)
+// ============================================
+// *** SETUP INSTRUCTIONS (one-time, 2 minutes): ***
+// 1. Go to https://jsonbin.io and sign up FREE
+// 2. Go to Dashboard → Create a Bin
+// 3. Paste this as content: {"leaderboard":[]}
+// 4. Set bin to PUBLIC (or use Access Key)
+// 5. Copy your BIN ID (looks like: 665a1b2c3d4e5f6789012345)
+// 6. Copy your X-Master-Key from API Keys page
+// 7. Paste them below:
+// ============================================
+const JSONBIN_BIN_ID = '6a263bf2da38895dfe978b5c'; // <-- PASTE YOUR BIN ID
+const JSONBIN_API_KEY = '$2a$10$Ug9B/g0g2DvN.n3uJQpQUuP6x2x6a0rP520v2xEvRw/4uNyUOBB26'; // <-- PASTE YOUR API KEY
+const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
+const USE_CLOUD = JSONBIN_BIN_ID !== 'YOUR_BIN_ID_HERE'; // Auto-detect if configured
+
+let sharedLeaderboard = [];
+let cloudSyncStatus = 'local'; // 'local', 'syncing', 'synced', 'error'
+
+function getLocalLeaderboard() {
+  try { return JSON.parse(safeStorage.getItem('vq_lb_shared') || '[]'); }
+  catch { return []; }
+}
+
+function saveLocalLeaderboard(data) {
+  safeStorage.setItem('vq_lb_shared', JSON.stringify(data));
+}
+
+// Load from cloud
+async function loadFromCloud() {
+  if (!USE_CLOUD) return getLocalLeaderboard();
+  try {
+    cloudSyncStatus = 'syncing';
+    const res = await fetch(JSONBIN_URL + '/latest', {
+      headers: { 'X-Master-Key': JSONBIN_API_KEY }
+    });
+    if (!res.ok) throw new Error('Network error');
+    const data = await res.json();
+    const lb = data.record.leaderboard || [];
+    saveLocalLeaderboard(lb); // Cache locally
+    cloudSyncStatus = 'synced';
+    return lb;
+  } catch(e) {
+    console.log('Cloud load failed, using local:', e);
+    cloudSyncStatus = 'error';
+    return getLocalLeaderboard();
+  }
+}
+
+// Save to cloud
+async function saveToCloud(leaderboard) {
+  if (!USE_CLOUD) return;
+  try {
+    await fetch(JSONBIN_URL, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': JSONBIN_API_KEY
+      },
+      body: JSON.stringify({ leaderboard })
+    });
+    cloudSyncStatus = 'synced';
+  } catch(e) {
+    console.log('Cloud save failed:', e);
+    cloudSyncStatus = 'error';
+  }
+}
+
+async function addToSharedLeaderboard(entry) {
+  // Load latest from cloud first (prevent overwrite)
+  let lb = USE_CLOUD ? await loadFromCloud() : getLocalLeaderboard();
+  lb.push(entry);
+  lb.sort((a, b) => b.score - a.score || a.time - b.time);
+  lb = lb.slice(0, 100);
+  saveLocalLeaderboard(lb);
+  sharedLeaderboard = lb;
+  if (USE_CLOUD) saveToCloud(lb); // async, don't await
+}
+
+async function loadSharedLeaderboard() {
+  const c = document.getElementById('leaderboard-content');
+  c.innerHTML = '<p style="text-align:center;color:var(--text-light)"><i class="fas fa-spinner fa-spin"></i> Loading...</p>';
+  sharedLeaderboard = USE_CLOUD ? await loadFromCloud() : getLocalLeaderboard();
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const lb = sharedLeaderboard.length > 0 ? sharedLeaderboard : getLocalLeaderboard();
+  const c = document.getElementById('leaderboard-content');
+  const syncBadge = USE_CLOUD ? (cloudSyncStatus === 'synced' ? '<span style="color:var(--success);font-size:0.75em"> ☁️ Live</span>' : cloudSyncStatus === 'error' ? '<span style="color:var(--danger);font-size:0.75em"> ⚠️ Offline</span>' : '') : '<span style="color:var(--text-light);font-size:0.75em"> 📱 Local only</span>';
+  if (lb.length === 0) { c.innerHTML = '<p style="text-align:center;color:var(--text-light)">No scores yet! Be the first! 🎮</p>' + syncBadge; return; }
+  const medals = ['🥇','🥈','🥉'];
+  let html = '<table class="leaderboard-table"><thead><tr><th>#</th><th>Player</th><th>Score</th><th>Accuracy</th><th>Time</th><th>Date</th></tr></thead><tbody>';
+  lb.slice(0, 20).forEach((e, i) => {
+    const cls = i < 3 ? 'rank-'+(i+1) : '';
+    const rank = i < 3 ? medals[i] : (i+1);
+    const acc = Math.round((e.correct / e.total) * 100);
+    html += '<tr class="'+cls+'"><td>'+rank+'</td><td>'+e.name+'</td><td><strong>'+e.score+'</strong></td><td>'+acc+'%</td><td>'+e.time+'s</td><td>'+(e.date||'')+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  c.innerHTML = html;
+}
+
+// ============================================
+// TEACHER VIEW
+// ============================================
+const TEACHER_PASSWORD = 'teacher2026';
+
+function openTeacherLogin() {
+  document.getElementById('password-overlay').classList.add('show');
+  document.getElementById('teacher-password').value = '';
+  document.getElementById('password-error').style.display = 'none';
+  setTimeout(() => document.getElementById('teacher-password').focus(), 200);
+}
+
+function closePasswordOverlay() {
+  document.getElementById('password-overlay').classList.remove('show');
+}
+
+function checkTeacherPassword() {
+  const pwd = document.getElementById('teacher-password').value;
+  if (pwd === TEACHER_PASSWORD) {
+    closePasswordOverlay();
+    showScreen('teacher-screen');
+    loadTeacherData();
+  } else {
+    document.getElementById('password-error').style.display = 'block';
+  }
+}
+
+document.getElementById('teacher-password').addEventListener('keypress', e => { if (e.key === 'Enter') checkTeacherPassword(); });
+
+async function loadTeacherData() {
+  const lb = USE_CLOUD ? await loadFromCloud() : getLocalLeaderboard();
+  
+  // Stats
+  const uniqueStudents = [...new Set(lb.map(e => e.name))];
+  const totalGames = lb.length;
+  const avgScore = totalGames > 0 ? Math.round(lb.reduce((s, e) => s + e.score, 0) / totalGames) : 0;
+  const avgAccuracy = totalGames > 0 ? Math.round(lb.reduce((s, e) => s + (e.correct / e.total), 0) / totalGames * 100) : 0;
+
+  document.getElementById('ts-total-students').textContent = uniqueStudents.length;
+  document.getElementById('ts-total-games').textContent = totalGames;
+  document.getElementById('ts-avg-score').textContent = avgScore;
+  document.getElementById('ts-avg-accuracy').textContent = avgAccuracy + '%';
+
+  // Student records
+  let recordsHtml = '<table class="teacher-table"><thead><tr><th>Student</th><th>Games</th><th>Best Score</th><th>Avg Accuracy</th><th>Last Played</th></tr></thead><tbody>';
+  uniqueStudents.forEach(name => {
+    const games = lb.filter(e => e.name === name);
+    const bestScore = Math.max(...games.map(g => g.score));
+    const avgAcc = Math.round(games.reduce((s, g) => s + (g.correct / g.total), 0) / games.length * 100);
+    const lastDate = games[games.length - 1].date || 'N/A';
+    recordsHtml += '<tr><td><strong>'+name+'</strong></td><td>'+games.length+'</td><td>'+bestScore+'</td><td>'+avgAcc+'%</td><td>'+lastDate+'</td></tr>';
+  });
+  recordsHtml += '</tbody></table>';
+  document.getElementById('teacher-records').innerHTML = recordsHtml;
+
+  // Missed words from analytics
+  const a = getAnalytics();
+  const missed = Object.entries(a.wordStats || {}).filter(([_, s]) => s.incorrect > 0).sort((a, b) => b[1].incorrect - a[1].incorrect).slice(0, 10);
+  if (missed.length > 0) {
+    let missedHtml = '<table class="teacher-table"><thead><tr><th>Word</th><th>Chinese</th><th>Times Wrong</th><th>Times Correct</th><th>Accuracy</th></tr></thead><tbody>';
+    missed.forEach(([en, s]) => {
+      const acc = Math.round((s.correct / (s.correct + s.incorrect)) * 100);
+      missedHtml += '<tr><td><strong>'+en+'</strong></td><td>'+s.zh+'</td><td style="color:var(--danger)">'+s.incorrect+'</td><td style="color:var(--success)">'+s.correct+'</td><td>'+acc+'%</td></tr>';
+    });
+    missedHtml += '</tbody></table>';
+    document.getElementById('teacher-missed-words').innerHTML = missedHtml;
+  } else {
+    document.getElementById('teacher-missed-words').innerHTML = '<p style="color:var(--text-light);font-size:0.88em">Not enough data yet.</p>';
+  }
+}
+
+// ============================================
+// VOCABULARY DATABASE (Updated with FE Revision)
+// ============================================
+const vocabData = {
+  festivals: [
+    {en:"Buddha's Birthday",zh:"佛誕",difficulty:2},{en:"Cheung Chau Bun Festival",zh:"長洲太平清醮",difficulty:2},
+    {en:"Chinese New Year",zh:"農曆新年",difficulty:1},{en:"Ching Ming Festival",zh:"清明節",difficulty:1},
+    {en:"Christmas",zh:"聖誕節",difficulty:1},{en:"Chung Yeung Festival",zh:"重陽節",difficulty:2},
+    {en:"Dragon Boat Festival",zh:"端午節",difficulty:2},{en:"Easter",zh:"復活節",difficulty:1},
+    {en:"Halloween",zh:"萬聖節",difficulty:1},{en:"Mid-Autumn Festival",zh:"中秋節",difficulty:2},
+    {en:"New Year's Day",zh:"元旦",difficulty:1},{en:"Spring Lantern Festival",zh:"元宵節",difficulty:2}
+  ],
+  food: [
+    {en:"dumplings",zh:"餃子",difficulty:1},{en:"mooncake",zh:"月餅",difficulty:1},
+    {en:"ping on bun",zh:"平安包",difficulty:1},{en:"rice dumplings",zh:"粽",difficulty:1},
+    {en:"turnip cake",zh:"蘿蔔糕",difficulty:1},{en:"roast turkey",zh:"烤火雞",difficulty:2},
+    {en:"glutinous rice balls",zh:"湯圓",difficulty:2},{en:"vegetarian food",zh:"素食",difficulty:2},
+    {en:"egg tarts",zh:"蛋撻",difficulty:1},{en:"street food",zh:"街頭小吃",difficulty:1}
+  ],
+  places: [
+    {en:"country park",zh:"郊野公園",difficulty:2},{en:"beach",zh:"沙灘",difficulty:1},
+    {en:"hotel",zh:"酒店",difficulty:1},{en:"market",zh:"街市",difficulty:1},
+    {en:"museum",zh:"博物館",difficulty:1},{en:"Mong Kok",zh:"旺角",difficulty:1},
+    {en:"Tai Po",zh:"大埔",difficulty:1},{en:"Tsim Sha Tsui",zh:"尖沙咀",difficulty:2},
+    {en:"Tin Shui Wai",zh:"天水圍",difficulty:2},{en:"Central",zh:"中環",difficulty:1},
+    {en:"Lantau Island",zh:"大嶼山",difficulty:2},{en:"Hong Kong Island",zh:"香港島",difficulty:2},
+    {en:"Cheung Chau Island",zh:"長洲",difficulty:2},{en:"cinema",zh:"電影院",difficulty:1},
+    {en:"shopping mall",zh:"購物商場",difficulty:1},{en:"bank",zh:"銀行",difficulty:1},
+    {en:"post office",zh:"郵政局",difficulty:2},{en:"café",zh:"咖啡館",difficulty:1},
+    {en:"gym",zh:"健身房",difficulty:1},{en:"West Kowloon",zh:"西九龍",difficulty:2}
+  ],
+  attractions: [
+    {en:"Victoria Harbour",zh:"維多利亞港",difficulty:2},{en:"Hong Kong Disneyland",zh:"香港迪士尼樂園",difficulty:1},
+    {en:"Ocean Park",zh:"海洋公園",difficulty:1},{en:"The Big Buddha",zh:"天壇大佛",difficulty:2},
+    {en:"Ladies' Market",zh:"女人街",difficulty:1},{en:"Sai Kung Country Park",zh:"西貢郊野公園",difficulty:1},
+    {en:"The Avenue of Stars",zh:"星光大道",difficulty:2},{en:"The Central Library",zh:"香港中央圖書館",difficulty:1},
+    {en:"The Peak",zh:"太平山頂",difficulty:1},{en:"Madame Tussauds",zh:"杜莎夫人蠟像館",difficulty:3},
+    {en:"M+ Museum",zh:"M+博物館",difficulty:1},{en:"Hong Kong Museum of History",zh:"香港歷史博物館",difficulty:2},
+    {en:"Hong Kong Palace Museum",zh:"香港故宮文化博物館",difficulty:2}
+  ],
+  transport: [
+    {en:"minibus",zh:"小巴",difficulty:1},{en:"cable car",zh:"纜車",difficulty:2},
+    {en:"tram",zh:"電車",difficulty:1},{en:"MTR",zh:"港鐵",difficulty:1},
+    {en:"double-decker bus",zh:"雙層巴士",difficulty:2},{en:"taxi",zh:"的士",difficulty:1},
+    {en:"ferry",zh:"渡輪",difficulty:1},{en:"light rail",zh:"輕鐵",difficulty:2},
+    {en:"bicycle",zh:"單車",difficulty:1}
+  ],
+  activities: [
+    {en:"visit the museum",zh:"參觀博物館",difficulty:1},{en:"go to shopping malls",zh:"逛購物商場",difficulty:2},
+    {en:"stay at hotels",zh:"留在酒店",difficulty:1},{en:"take photos",zh:"拍照",difficulty:1},
+    {en:"look at exhibits",zh:"欣賞展品",difficulty:2},{en:"learn about history",zh:"認識歷史",difficulty:1},
+    {en:"ride on a cable car",zh:"搭纜車",difficulty:2},{en:"buy souvenirs",zh:"購買紀念品",difficulty:2},
+    {en:"look at beautiful views",zh:"欣賞美景",difficulty:2},{en:"go on rides",zh:"乘坐機動遊戲",difficulty:1},
+    {en:"buy street food",zh:"購買街頭小吃",difficulty:1},{en:"walk around",zh:"四處散步",difficulty:1},
+    {en:"have barbecue",zh:"燒烤",difficulty:1},{en:"watch fireworks display",zh:"觀看煙花匯演",difficulty:2},
+    {en:"make wishes",zh:"許願",difficulty:1},{en:"guess riddles",zh:"猜謎語",difficulty:2},
+    {en:"win prizes",zh:"贏獎品",difficulty:1},{en:"booth games",zh:"攤位遊戲",difficulty:2},
+    {en:"cooking class",zh:"烹飪班",difficulty:1},{en:"handicraft workshop",zh:"手工藝工作坊",difficulty:2},
+    {en:"appreciate Chinese paintings",zh:"欣賞中國畫",difficulty:2},{en:"look at the night views",zh:"觀看夜景",difficulty:2}
+  ],
+  appearance: [
+    {en:"chubby",zh:"胖乎乎的",difficulty:1},{en:"slim",zh:"苗條的",difficulty:1},
+    {en:"curly hair",zh:"捲髮",difficulty:1},{en:"straight hair",zh:"直髮",difficulty:1},
+    {en:"round face",zh:"圓臉",difficulty:1},{en:"oval face",zh:"橢圓形臉",difficulty:2},
+    {en:"wear glasses",zh:"戴眼鏡",difficulty:1},{en:"ponytail",zh:"馬尾辮",difficulty:1},
+    {en:"talkative",zh:"健談的",difficulty:2},{en:"shy",zh:"害羞的",difficulty:1},
+    {en:"bossy",zh:"專橫的",difficulty:2}
+  ],
+  adjectives: [
+    {en:"energetic",zh:"精力充沛的",difficulty:2},{en:"hardworking",zh:"勤奮的",difficulty:1},
+    {en:"funny",zh:"有趣的",difficulty:1},{en:"kind",zh:"善良的",difficulty:1},
+    {en:"honest",zh:"誠實的",difficulty:1},{en:"spicy",zh:"辣的",difficulty:1},
+    {en:"stunning",zh:"令人驚嘆的",difficulty:2},{en:"unforgettable",zh:"難忘的",difficulty:2},
+    {en:"wonderful",zh:"精彩的",difficulty:1},{en:"amazing",zh:"令人驚奇的",difficulty:1},
+    {en:"awesome",zh:"極好的",difficulty:1},{en:"enthusiastic",zh:"熱情的",difficulty:3},
+    {en:"gentle",zh:"溫柔的",difficulty:2}
+  ],
+  grammar: [
+    {en:"Subject pronoun: I",zh:"主格代詞: I",difficulty:1},
+    {en:"Object pronoun: me",zh:"賓格代詞: me",difficulty:1},
+    {en:"Subject pronoun: he",zh:"主格代詞: he",difficulty:1},
+    {en:"Object pronoun: him",zh:"賓格代詞: him",difficulty:1},
+    {en:"Subject pronoun: she",zh:"主格代詞: she",difficulty:1},
+    {en:"Object pronoun: her",zh:"賓格代詞: her",difficulty:1},
+    {en:"Subject pronoun: they",zh:"主格代詞: they",difficulty:1},
+    {en:"Object pronoun: them",zh:"賓格代詞: them",difficulty:1}
+  ]
+};
+
+// Grammar-specific questions (tenses, gerunds, prepositions, pronouns)
+const grammarQuestions = [
+  {question:'Choose the correct tense: "Our class ______ The Peak tomorrow."',options:['visits','visited','will visit','visit'],correct:2,explanation:'Future action → will visit'},
+  {question:'Choose the correct tense: "We ______ for the exam last night."',options:['study','studied','will study','studies'],correct:1,explanation:'Past action (last night) → studied'},
+  {question:'Choose the correct tense: "I ______ really tired now."',options:['feel','felt','will feel','feeling'],correct:0,explanation:'Present state (now) → feel'},
+  {question:'Choose the correct form: "I enjoy ______ music."',options:['listen','to listen','listening','listened'],correct:2,explanation:'"enjoy" is followed by a gerund (-ing)'},
+  {question:'Choose the correct form: "She hopes ______ you soon."',options:['seeing','to see','see','saw'],correct:1,explanation:'"hope" is followed by to-infinitive'},
+  {question:'Choose the correct form: "They plan ______ to Japan."',options:['going','to go','go','went'],correct:1,explanation:'"plan" is followed by to-infinitive'},
+  {question:'Choose the correct form: "I suggest ______ a film."',options:['to watch','watched','watching','watch'],correct:2,explanation:'"suggest" is followed by a gerund (-ing)'},
+  {question:'Choose the correct form: "He decided ______ souvenirs."',options:['buying','to buy','buy','bought'],correct:1,explanation:'"decide" is followed by to-infinitive'},
+  {question:'Choose the correct form: "She promised not ______ online games."',options:['playing','to play','play','played'],correct:1,explanation:'"promise" is followed by to-infinitive'},
+  {question:'Choose the correct preposition: "We go to school ______ foot."',options:['by','on','in','with'],correct:1,explanation:'on foot (fixed expression)'},
+  {question:'Choose the correct preposition: "Sally goes to Central ______ ferry."',options:['on','in','by','with'],correct:2,explanation:'by + transport (no article)'},
+  {question:'Choose the correct preposition: "We can go to Ocean Park ______ bus."',options:['on','in','by','at'],correct:2,explanation:'by + transport (no article)'},
+  {question:'Choose the correct preposition: "The ferry took us ______ the harbour."',options:['through','across','over','along'],correct:1,explanation:'across = from one side to the other'},
+  {question:'Choose the correct preposition: "He goes ______ the 12th floor."',options:['up to','in','at','on to'],correct:0,explanation:'goes up to = goes all the way to (upward)'},
+  {question:'What is the object pronoun for "I"?',options:['my','me','mine','I'],correct:1,explanation:'I → me (object pronoun)'},
+  {question:'What is the object pronoun for "he"?',options:['his','he','him','her'],correct:2,explanation:'he → him (object pronoun)'},
+  {question:'What is the object pronoun for "they"?',options:['their','them','they','theirs'],correct:1,explanation:'they → them (object pronoun)'},
+  {question:'What is the object pronoun for "we"?',options:['our','we','ours','us'],correct:3,explanation:'we → us (object pronoun)'},
+  {question:'What is the subject pronoun for "him"?',options:['his','her','he','him'],correct:2,explanation:'him → he (subject pronoun)'},
+  {question:'Choose: "______ to music can help us relax."',options:['Listen','Listening','To listening','Listened'],correct:1,explanation:'Gerund as subject → Listening'},
+  {question:'Choose: "Everybody is interested in ______ the ending."',options:['know','to know','knowing','knew'],correct:2,explanation:'interested in + gerund (-ing)'},
+  {question:'Choose the correct tense: "Sharon ______ English well when she first arrived."',options:["doesn't speak","didn't speak","won't speak","isn't speaking"],correct:1,explanation:'Past tense (when she arrived) → didn\'t speak'}
+];
+
+// ============================================
+// UTILITIES
+// ============================================
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function getRandomItems(arr,n){return shuffle(arr).slice(0,n)}
+function getAllVocab(categories){
+  if(categories.includes('all'))return Object.entries(vocabData).filter(([k])=>k!=='grammar').flatMap(([_,v])=>v);
+  return categories.filter(c=>c!=='grammar').flatMap(cat=>vocabData[cat]||[]);
+}
+function getCategoryName(cat){
+  const n={festivals:"Festivals",food:"Food",places:"Places",attractions:"Attractions",transport:"Transport",activities:"Activities",appearance:"Appearance",adjectives:"Adjectives",grammar:"Grammar"};
+  return n[cat]||cat;
+}
+function findCategory(vocab){
+  for(const[cat,items]of Object.entries(vocabData)){if(items.find(v=>v.en===vocab.en))return cat}
+  return'festivals';
+}
+
+// ============================================
+// QUESTION GENERATORS
+// ============================================
+function genMCQ_EnToCh(vocab,allVocab){const d=shuffle(allVocab.filter(v=>v.zh!==vocab.zh)).slice(0,3);const opts=shuffle([vocab,...d]);return{type:'mcq',badge:'Multiple Choice',badgeClass:'badge-mcq',question:'What is the Chinese meaning of "<strong>'+vocab.en+'</strong>"?',options:opts.map(o=>o.zh),correctIndex:opts.indexOf(vocab),correctAnswer:vocab.zh,vocab,points:10}}
+function genMCQ_ChToEn(vocab,allVocab){const d=shuffle(allVocab.filter(v=>v.en!==vocab.en)).slice(0,3);const opts=shuffle([vocab,...d]);return{type:'mcq',badge:'Multiple Choice',badgeClass:'badge-mcq',question:'What is the English word/phrase for "<strong>'+vocab.zh+'</strong>"?',options:opts.map(o=>o.en),correctIndex:opts.indexOf(vocab),correctAnswer:vocab.en,vocab,points:10}}
+function genFillBlank(vocab){return{type:'fill',badge:'Fill in the Blank',badgeClass:'badge-fill',question:'Type the English word/phrase for: <strong>'+vocab.zh+'</strong>',correctAnswer:vocab.en.toLowerCase(),acceptableAnswers:[vocab.en.toLowerCase(),vocab.en.toLowerCase().replace(/['']/g,"'"),vocab.en.toLowerCase().replace(/['']/g,""),vocab.en.toLowerCase().replace(/[-\s]/g,'')],hint:'Starts with "'+vocab.en[0].toUpperCase()+'" · '+vocab.en.length+' characters',vocab,points:15}}
+function genGapFill(vocabs,allVocab){const sel=getRandomItems(vocabs,3);const ext=getRandomItems(allVocab.filter(v=>!sel.includes(v)),2);const wb=shuffle([...sel,...ext]).map(v=>v.en);const sent=sel.map(v=>({sentence:v.zh+' = ______',answer:v.en}));return{type:'gap',badge:'Word Bank',badgeClass:'badge-gap',question:'Match each Chinese meaning with the correct English word:',sentences:sent,wordBank:wb,vocab:sel[0],points:15}}
+function genCategoryQ(vocab,category){const cats=['festivals','food','places','attractions','transport','activities','appearance','adjectives'];const correct=getCategoryName(category);const wrong=shuffle(cats.filter(c=>c!==category)).slice(0,3).map(getCategoryName);const opts=shuffle([correct,...wrong]);return{type:'mcq',badge:'Category',badgeClass:'badge-match',question:'Which category does "<strong>'+vocab.en+'</strong>" ('+vocab.zh+') belong to?',options:opts,correctIndex:opts.indexOf(correct),correctAnswer:correct,vocab,points:10}}
+function genSpelling(vocab){const w=vocab.en;const h=w[0]+'_'.repeat(Math.max(1,w.length-2))+(w.length>1?w[w.length-1]:'');return{type:'fill',badge:'Spelling',badgeClass:'badge-fill',question:'Complete the spelling: <strong style="font-size:1.2em;letter-spacing:2px">'+h+'</strong><br><small style="color:var(--text-light)">Meaning: '+vocab.zh+'</small>',correctAnswer:vocab.en.toLowerCase(),acceptableAnswers:[vocab.en.toLowerCase(),vocab.en.toLowerCase().replace(/['']/g,"'"),vocab.en.toLowerCase().replace(/['']/g,"")],hint:w.length+' characters total',vocab,points:15}}
+function genTrueFalse(vocab,allVocab){const isC=Math.random()>0.5;const dZh=isC?vocab.zh:shuffle(allVocab.filter(v=>v.zh!==vocab.zh))[0].zh;const opts=['✅ True — They match!','❌ False — They don\'t match!'];return{type:'mcq',badge:'True or False',badgeClass:'badge-match',question:'Does "<strong>'+vocab.en+'</strong>" mean "<strong>'+dZh+'</strong>"?',options:opts,correctIndex:isC?0:1,correctAnswer:opts[isC?0:1],vocab,points:10}}
+function genGrammarQ(){const gq=grammarQuestions[Math.floor(Math.random()*grammarQuestions.length)];return{type:'mcq',badge:'Grammar',badgeClass:'badge-grammar',question:gq.question,options:gq.options,correctIndex:gq.correct,correctAnswer:gq.options[gq.correct],explanation:gq.explanation,vocab:{en:gq.question.substring(0,30),zh:'Grammar'},points:12}}
+
+// ============================================
+// GAME STATE
+// ============================================
+let gameState={playerName:'',score:0,currentQuestion:0,totalQuestions:12,questions:[],timer:30,timerInterval:null,totalTime:0,totalTimerInterval:null,correct:0,incorrect:0,streak:0,maxStreak:0,selectedCategories:['all'],answered:false,results:[]};
+
+// ============================================
+// ANALYTICS
+// ============================================
+function getAnalytics(){try{return JSON.parse(safeStorage.getItem('vq_analytics')||'{"games":0,"totalCorrect":0,"totalQuestions":0,"bestStreak":0,"wordStats":{},"catStats":{}}')}catch{return{games:0,totalCorrect:0,totalQuestions:0,bestStreak:0,wordStats:{},catStats:{}}}}
+function saveAnalytics(d){safeStorage.setItem('vq_analytics',JSON.stringify(d))}
+function updateAnalytics(results){const a=getAnalytics();a.games++;a.totalCorrect+=results.filter(r=>r.correct).length;a.totalQuestions+=results.length;if(gameState.maxStreak>a.bestStreak)a.bestStreak=gameState.maxStreak;results.forEach(r=>{if(!r.vocab)return;const k=r.vocab.en;if(!a.wordStats[k])a.wordStats[k]={correct:0,incorrect:0,zh:r.vocab.zh};if(r.correct)a.wordStats[k].correct++;else a.wordStats[k].incorrect++;const cat=findCategory(r.vocab);if(!a.catStats[cat])a.catStats[cat]={correct:0,total:0};a.catStats[cat].total++;if(r.correct)a.catStats[cat].correct++});saveAnalytics(a)}
+function clearAnalytics(){if(confirm('Reset progress?')){safeStorage.removeItem('vq_analytics');renderAnalytics()}}
+function renderAnalytics(){const a=getAnalytics();document.getElementById('a-total-games').textContent=a.games;document.getElementById('a-avg-accuracy').textContent=a.totalQuestions>0?Math.round((a.totalCorrect/a.totalQuestions)*100)+'%':'0%';document.getElementById('a-best-streak').textContent=a.bestStreak;const cats=['festivals','food','places','attractions','transport','activities','appearance','adjectives','grammar'];const colors=['#6C5CE7','#00CEC9','#FD79A8','#FDCB6E','#00B894','#E17055','#A29BFE','#74B9FF','#636E72'];let bHtml='';cats.forEach((cat,i)=>{const s=a.catStats[cat]||{correct:0,total:0};const p=s.total>0?Math.round((s.correct/s.total)*100):0;bHtml+='<div class="mastery-bar-item"><div class="cat-name">'+getCategoryName(cat)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+p+'%;background:'+colors[i]+'"></div></div><div class="bar-pct" style="color:'+colors[i]+'">'+p+'%</div></div>'});document.getElementById('mastery-bars').innerHTML=bHtml;const ww=Object.entries(a.wordStats).filter(([_,s])=>s.incorrect>0).sort((a,b)=>(b[1].incorrect/(b[1].correct+b[1].incorrect))-(a[1].incorrect/(a[1].correct+a[1].incorrect))).slice(0,8);if(ww.length>0){let wHtml='';ww.forEach(([en,s])=>{const acc=Math.round((s.correct/(s.correct+s.incorrect))*100);wHtml+='<div class="weak-word-item"><div class="word-info">'+en+' <span style="color:var(--text-light);font-size:0.78em">('+s.zh+')</span></div><div class="word-stats" style="color:var(--danger)">'+acc+'%</div></div>'});document.getElementById('weak-words-list').innerHTML=wHtml}else{document.getElementById('weak-words-list').innerHTML='<p style="color:var(--text-light);font-size:0.88em">Play more to track weak areas!</p>'}}
+
+// ============================================
+// CONFETTI
+// ============================================
+function fireConfetti(count=25){const ct=document.getElementById('confetti-container');const colors=['#FD79A8','#6C5CE7','#00CEC9','#FDCB6E','#00B894','#E17055','#A29BFE'];for(let i=0;i<count;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDuration=(2+Math.random()*2)+'s';p.style.animationDelay=(Math.random()*0.8)+'s';p.style.borderRadius=Math.random()>0.5?'50%':'2px';p.style.width=(8+Math.random()*8)+'px';p.style.height=(8+Math.random()*8)+'px';ct.appendChild(p);setTimeout(()=>p.remove(),4500)}}
+
+// ============================================
+// GAME LOGIC
+// ============================================
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='leaderboard-screen'){loadSharedLeaderboard()}if(id==='analytics-screen')renderAnalytics()}
+function toggleCategory(el){const cat=el.dataset.cat;if(cat==='all'){document.querySelectorAll('.cat-filter').forEach(f=>f.classList.remove('active'));el.classList.add('active');gameState.selectedCategories=['all']}else{document.querySelector('.cat-filter[data-cat="all"]').classList.remove('active');el.classList.toggle('active');const active=document.querySelectorAll('.cat-filter.active:not([data-cat="all"])');if(active.length===0){document.querySelector('.cat-filter[data-cat="all"]').classList.add('active');gameState.selectedCategories=['all']}else{gameState.selectedCategories=Array.from(active).map(f=>f.dataset.cat)}}}
+
+function generateQuestions(){
+  const allVocab=getAllVocab(gameState.selectedCategories);
+  const includeGrammar=gameState.selectedCategories.includes('all')||gameState.selectedCategories.includes('grammar');
+  const questions=[];const usedVocab=new Set();
+  let types=shuffle(['mcq_en_ch','mcq_en_ch','mcq_ch_en','mcq_ch_en','fill','fill','gap','category','spelling','truefalse','truefalse','mcq_en_ch','fill','mcq_ch_en','spelling']);
+  if(includeGrammar){types.splice(3,0,'grammar');types.splice(7,0,'grammar');types.splice(11,0,'grammar')}
+  for(let i=0;i<gameState.totalQuestions&&i<types.length;i++){
+    const available=allVocab.filter(v=>!usedVocab.has(v.en));const pool=available.length>0?available:allVocab;
+    const vocab=pool[Math.floor(Math.random()*pool.length)];usedVocab.add(vocab.en);
+    const cat=findCategory(vocab);let q;
+    switch(types[i]){
+      case'mcq_en_ch':q=genMCQ_EnToCh(vocab,allVocab);break;case'mcq_ch_en':q=genMCQ_ChToEn(vocab,allVocab);break;
+      case'fill':q=genFillBlank(vocab);break;case'gap':q=genGapFill(pool.slice(0,10),allVocab);break;
+      case'category':q=genCategoryQ(vocab,cat);break;case'spelling':q=genSpelling(vocab);break;
+      case'truefalse':q=genTrueFalse(vocab,allVocab);break;case'grammar':q=genGrammarQ();break;
+      default:q=genMCQ_EnToCh(vocab,allVocab)}
+    questions.push(q)}
+  return shuffle(questions);
+}
+
+function startGame(){const name=document.getElementById('player-name').value.trim()||'Player';gameState={...gameState,playerName:name,score:0,currentQuestion:0,correct:0,incorrect:0,streak:0,maxStreak:0,totalTime:0,answered:false,results:[],questions:generateQuestions()};document.getElementById('hud-name').textContent=name;document.getElementById('hud-score').textContent='0';document.getElementById('streak-indicator').classList.remove('show');showScreen('game-screen');showQuestion();startTotalTimer()}
+function startTotalTimer(){clearInterval(gameState.totalTimerInterval);gameState.totalTime=0;gameState.totalTimerInterval=setInterval(()=>gameState.totalTime++,1000)}
+function startQuestionTimer(){clearInterval(gameState.timerInterval);gameState.timer=30;updateTimerDisplay();gameState.timerInterval=setInterval(()=>{gameState.timer--;updateTimerDisplay();if(gameState.timer<=5)document.getElementById('hud-timer-container').classList.add('timer-warning');if(gameState.timer<=0){clearInterval(gameState.timerInterval);handleTimeout()}},1000)}
+function updateTimerDisplay(){document.getElementById('hud-timer').textContent='0:'+gameState.timer.toString().padStart(2,'0');if(gameState.timer>5)document.getElementById('hud-timer-container').classList.remove('timer-warning')}
+function handleTimeout(){if(gameState.answered)return;gameState.answered=true;gameState.incorrect++;gameState.streak=0;document.getElementById('streak-indicator').classList.remove('show');const q=gameState.questions[gameState.currentQuestion];const ans=q.correctAnswer||(q.sentences?q.sentences.map(s=>s.answer).join(', '):'');gameState.results.push({question:q.question,correct:false,answer:ans,vocab:q.vocab});showFeedback(false,"⏰ Time's up!",ans);showNextButton()}
+
+function showQuestion(){const q=gameState.questions[gameState.currentQuestion];const card=document.getElementById('question-card');gameState.answered=false;document.getElementById('hud-progress').textContent=(gameState.currentQuestion+1)+'/'+gameState.totalQuestions;document.getElementById('progress-bar').style.width=(gameState.currentQuestion/gameState.totalQuestions*100)+'%';
+let html='<span class="question-number">Q'+(gameState.currentQuestion+1)+'/'+gameState.totalQuestions+'</span><span class="question-type-badge '+q.badgeClass+'">'+q.badge+'</span><div class="question-text">'+q.question+'</div>';
+if(q.type==='mcq'){html+='<div class="options-grid">';['A','B','C','D'].forEach((l,i)=>{if(i<q.options.length)html+='<div class="option-btn" data-idx="'+i+'"><span class="option-letter">'+l+'</span><span>'+q.options[i]+'</span></div>'});html+='</div>'}
+else if(q.type==='fill'){html+='<div class="fill-input-container"><input type="text" class="fill-input" id="fill-answer" placeholder="Type your answer..." autocomplete="off"><button class="btn btn-primary btn-small" id="btn-fill-submit"><i class="fas fa-check"></i> Submit</button></div>';if(q.hint)html+='<div class="hint-container"><button class="btn btn-warning btn-small" id="btn-hint"><i class="fas fa-lightbulb"></i> Hint (-5)</button><div class="hint-text" id="hint-text">💡 '+q.hint+'</div></div>'}
+else if(q.type==='gap'){html+='<div style="margin-bottom:12px">';q.sentences.forEach((s,i)=>{html+='<div style="margin:10px 0;font-size:1em;display:flex;align-items:center;gap:8px"><span>'+(i+1)+'.</span><span>'+s.sentence.replace('______','<input type="text" class="fill-input gap-input" data-index="'+i+'" style="width:160px;padding:10px 14px;font-size:0.88em" readonly placeholder="Click word">')+'</span></div>'});html+='</div><div class="word-bank"><div class="word-bank-title"><i class="fas fa-box-open"></i> Word Bank:</div>';q.wordBank.forEach((w,i)=>{html+='<div class="word-chip" data-word="'+i+'">'+w+'</div>'});html+='</div><div style="text-align:center;margin-top:12px"><button class="btn btn-primary btn-small" id="btn-gap-submit"><i class="fas fa-check"></i> Submit</button></div>'}
+html+='<div class="feedback" id="feedback"></div><div class="next-btn-container" id="next-btn-container"><button class="btn btn-primary" id="btn-next"><i class="fas fa-arrow-right"></i> Next</button></div>';
+card.innerHTML=html;card.className='question-card';card.style.animation='none';card.offsetHeight;card.style.animation='slideIn 0.4s ease-out';
+// Attach event listeners
+if(q.type==='mcq'){card.querySelectorAll('.option-btn').forEach(btn=>{btn.addEventListener('click',function(){handleMCQ(parseInt(this.dataset.idx))})})}
+else if(q.type==='fill'){const fillInput=document.getElementById('fill-answer');fillInput.addEventListener('keypress',e=>{if(e.key==='Enter')handleFill()});document.getElementById('btn-fill-submit').addEventListener('click',handleFill);const hintBtn=document.getElementById('btn-hint');if(hintBtn)hintBtn.addEventListener('click',showHint);setTimeout(()=>fillInput.focus(),300)}
+else if(q.type==='gap'){card.querySelectorAll('.word-chip').forEach(chip=>{chip.addEventListener('click',function(){selectWord(this,q.wordBank[parseInt(this.dataset.word)])})});document.getElementById('btn-gap-submit').addEventListener('click',handleGap)}
+document.getElementById('btn-next').addEventListener('click',nextQuestion);
+startQuestionTimer()}
+
+function selectWord(chip,word){const inputs=document.querySelectorAll('.gap-input');let target=null;for(let inp of inputs){if(!inp.value){target=inp;break}}if(!target)return;target.value=word;chip.classList.add('used')}
+
+function handleMCQ(index){if(gameState.answered)return;gameState.answered=true;clearInterval(gameState.timerInterval);const q=gameState.questions[gameState.currentQuestion];const options=document.querySelectorAll('.option-btn');options.forEach(o=>o.classList.add('disabled'));if(index===q.correctIndex){options[index].classList.add('correct');document.getElementById('question-card').classList.add('correct-flash');handleCorrect(q.points,q)}else{options[index].classList.add('incorrect');options[q.correctIndex].classList.add('correct');document.getElementById('question-card').classList.add('incorrect-flash');handleIncorrect(q)}showNextButton()}
+
+function handleFill(){if(gameState.answered)return;gameState.answered=true;clearInterval(gameState.timerInterval);const q=gameState.questions[gameState.currentQuestion];const input=document.getElementById('fill-answer');const answer=input.value.trim().toLowerCase();const isCorrect=q.acceptableAnswers.some(a=>a===answer||a.replace(/[\s\-]/g,'')===answer.replace(/[\s\-]/g,'')||a.replace(/[^a-z\s]/g,'')===answer.replace(/[^a-z\s]/g,''));if(isCorrect){input.classList.add('correct');document.getElementById('question-card').classList.add('correct-flash');handleCorrect(q.points,q)}else{input.classList.add('incorrect');document.getElementById('question-card').classList.add('incorrect-flash');handleIncorrect(q,answer)}showNextButton()}
+
+function handleGap(){if(gameState.answered)return;gameState.answered=true;clearInterval(gameState.timerInterval);const q=gameState.questions[gameState.currentQuestion];const inputs=document.querySelectorAll('.gap-input');let cc=0;inputs.forEach((input,i)=>{if(input.value.toLowerCase().trim()===q.sentences[i].answer.toLowerCase()){input.classList.add('correct');cc++}else{input.classList.add('incorrect')}});if(cc===q.sentences.length){document.getElementById('question-card').classList.add('correct-flash');handleCorrect(q.points,q)}else if(cc>0){const partial=Math.round(q.points*(cc/q.sentences.length));gameState.score+=partial;gameState.streak=0;document.getElementById('hud-score').textContent=gameState.score;document.getElementById('streak-indicator').classList.remove('show');showFeedback(false,'Partial ('+cc+'/'+q.sentences.length+') +'+partial+'pts',q.sentences.map(s=>s.answer).join(', '));gameState.results.push({question:q.question,correct:false,answer:q.sentences.map(s=>s.answer).join(', '),vocab:q.vocab})}else{document.getElementById('question-card').classList.add('incorrect-flash');handleIncorrect(q)}showNextButton()}
+
+function handleCorrect(points,q){gameState.streak++;if(gameState.streak>gameState.maxStreak)gameState.maxStreak=gameState.streak;let bonus=gameState.streak>=5?10:gameState.streak>=3?5:0;let tb=gameState.timer>=25?5:gameState.timer>=20?3:0;const total=points+bonus+tb;gameState.score+=total;gameState.correct++;document.getElementById('hud-score').textContent=gameState.score;let msg='+'+total+' points';if(bonus)msg+=' · 🔥+'+bonus;if(tb)msg+=' · ⚡+'+tb;if(q.explanation)msg+='<span class="correct-answer">💡 '+q.explanation+'</span>';showFeedback(true,msg);if(gameState.streak>=3){document.getElementById('streak-count').textContent=gameState.streak;document.getElementById('streak-indicator').classList.add('show')}fireConfetti(8);gameState.results.push({question:q.question,correct:true,answer:q.correctAnswer||'',vocab:q.vocab})}
+
+function handleIncorrect(q,userAnswer=''){gameState.incorrect++;gameState.streak=0;document.getElementById('streak-indicator').classList.remove('show');const correctAns=q.correctAnswer||(q.sentences?q.sentences.map(s=>s.answer).join(', '):'');let extra='';if(q.explanation)extra='<br>💡 '+q.explanation;showFeedback(false,'Incorrect'+extra,correctAns);gameState.results.push({question:q.question,correct:false,answer:correctAns,userAnswer,vocab:q.vocab})}
+
+function showFeedback(isCorrect,message,correctAnswer=''){const fb=document.getElementById('feedback');fb.className='feedback show '+(isCorrect?'correct':'incorrect');let html=isCorrect?'✅ '+message:'❌ '+message;if(!isCorrect&&correctAnswer)html+='<span class="correct-answer">✏️ Answer: <strong>'+correctAnswer+'</strong></span>';fb.innerHTML=html}
+function showNextButton(){document.getElementById('next-btn-container').classList.add('show')}
+function showHint(){const h=document.getElementById('hint-text');if(h.style.display==='block')return;h.style.display='block';gameState.score=Math.max(0,gameState.score-5);document.getElementById('hud-score').textContent=gameState.score}
+function nextQuestion(){gameState.currentQuestion++;if(gameState.currentQuestion>=gameState.totalQuestions)endGame();else showQuestion()}
+
+async function endGame(){clearInterval(gameState.timerInterval);clearInterval(gameState.totalTimerInterval);document.getElementById('streak-indicator').classList.remove('show');updateAnalytics(gameState.results);await addToSharedLeaderboard({name:gameState.playerName,score:gameState.score,correct:gameState.correct,total:gameState.totalQuestions,time:gameState.totalTime,date:new Date().toLocaleDateString()});const accuracy=Math.round((gameState.correct/gameState.totalQuestions)*100);let trophy,title,msg;if(accuracy>=90){trophy='🏆';title='OUTSTANDING!';msg="You're a vocabulary master! 🌟"}else if(accuracy>=75){trophy='🌟';title='GREAT JOB!';msg='Almost perfect — keep it up!'}else if(accuracy>=50){trophy='💪';title='GOOD EFFORT!';msg='Practice makes perfect!'}else{trophy='📚';title='KEEP LEARNING!';msg='Review and try again!'}document.getElementById('results-trophy').textContent=trophy;document.getElementById('results-title').textContent=title;document.getElementById('results-score').textContent=gameState.score+' pts';document.getElementById('results-message').textContent=msg;document.getElementById('stat-correct').textContent=gameState.correct;document.getElementById('stat-incorrect').textContent=gameState.incorrect;document.getElementById('stat-time').textContent=gameState.totalTime+'s';document.getElementById('stat-streak').textContent=gameState.maxStreak;document.getElementById('xp-pct').textContent=accuracy+'%';let rHtml='';gameState.results.forEach(r=>{const cls=r.correct?'review-correct':'review-incorrect';const icon=r.correct?'✅':'❌';const cQ=r.question.replace(/<[^>]*>/g,'');rHtml+='<div class="review-item '+cls+'"><span class="review-icon">'+icon+'</span><div class="review-text"><div style="font-size:0.85em">'+cQ.substring(0,80)+(cQ.length>80?'...':'')+'</div>'+(!r.correct?'<div class="review-answer">Answer: '+r.answer+'</div>':'')+'</div></div>'});document.getElementById('review-list').innerHTML=rHtml;showScreen('results-screen');setTimeout(()=>{document.getElementById('xp-fill').style.width=accuracy+'%'},300);if(accuracy>=50)fireConfetti(40)}
+
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{if(gameState.answered){if(e.key==='Enter'||e.key===' '){e.preventDefault();nextQuestion()}return}const q=gameState.questions[gameState.currentQuestion];if(!q||q.type!=='mcq')return;const map={a:0,b:1,c:2,d:3};if(map[e.key.toLowerCase()]!==undefined)handleMCQ(map[e.key.toLowerCase()])});
+document.getElementById('player-name').addEventListener('keypress',e=>{if(e.key==='Enter')startGame()});
+
+// Init
+loadSharedLeaderboard();
+renderAnalytics();
+</script>
+</body>
+</html>
